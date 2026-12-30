@@ -1,0 +1,43 @@
+name: CI
+
+# A skill whose frontmatter can't be read is ignored without a word, so every
+# skill is checked here. The rule on main requires the last job, ci.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: python -m pip install --disable-pip-version-check pyyaml==6.0.3
+      - run: python .github/scripts/check_skills.py
+
+  # The one check that main requires. A new job is added to its needs. A job
+  # that fails, is cancelled or is skipped makes it fail.
+  ci:
+    if: ${{ always() }}
+    needs: [skills]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every check passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do [ "$result" = success ]; done
