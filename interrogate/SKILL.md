@@ -1,6 +1,6 @@
 ---
 name: interrogate
-description: Surfaces unstated requirements before planning or writing any code for a feature, bug fix, or design decision — ambiguous scope, unspecified edge cases, unclear success criteria, or multiple valid interpretations of the request. Use this whenever a request involves a design decision, not just before starting a big feature: a wrong guess costs a full rewrite, while a batch of upfront questions costs a few turns. Skip only for a single unambiguous action with no design decisions in it (rename this variable, fix this typo, bump this version). Trigger on phrases like "build a", "add a feature for", "implement", "I want a system that", or any request whose shape depends on unstated preferences.
+description: 'Surfaces unstated requirements before planning or writing any code for a feature, bug fix, or design decision — ambiguous scope, unspecified edge cases, unclear success criteria, or multiple valid interpretations of the request. Use this whenever a request involves a design decision, not just before starting a big feature: a wrong guess costs a full rewrite, while a batch of upfront questions costs a few turns. Skip only for a single unambiguous action with no design decisions in it (rename this variable, fix this typo, bump this version). Trigger on phrases like "build a", "add a feature for", "implement", "I want a system that", or any request whose shape depends on unstated preferences.'
 ---
 
 # Interrogate
